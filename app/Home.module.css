@@ -1,0 +1,356 @@
+
+/* =====================================
+   DSA QUEST - HOME PAGE
+===================================== */
+
+:global(.home-page) {
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #effdf5, #d6f3f5);
+  font-family: Arial, sans-serif;
+  color: #315f70;
+}
+
+/* HEADER */
+
+:global(.home-page .topbar) {
+  min-height: 58px;
+  padding: 8px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: #ffffffd9;
+  border-bottom: 1px solid #dcefe9;
+}
+
+:global(.home-page .brand) {
+  color: #24566b;
+  font-size: 21px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:global(.home-page .brand b) {
+  color: #269c86;
+}
+
+:global(.home-page .player-stats) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+:global(.home-page .stat-pill) {
+  padding: 8px 13px;
+  border-radius: 30px;
+  background: #e9f8ef;
+  color: #367b70;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* WELCOME SECTION */
+
+:global(.home-page .home-hero) {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 25px 25px 12px;
+  min-height: 175px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+:global(.home-page .hero-copy) {
+  max-width: 650px;
+}
+
+:global(.home-page .eyebrow) {
+  margin: 0 0 8px;
+  color: #269c86;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+:global(.home-page .hero-copy h1) {
+  margin: 0;
+  color: #24566b;
+  font-size: clamp(30px, 3.5vw, 42px);
+  line-height: 1.12;
+  font-weight: 900;
+}
+
+:global(.home-page .hero-copy h1 span) {
+  color: #ed9951;
+}
+
+:global(.home-page .hero-copy > p:not(.eyebrow)) {
+  max-width: 570px;
+  margin: 10px 0;
+  color: #628493;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+:global(.home-page .home-character) {
+  font-size: 95px;
+  filter: drop-shadow(0 12px 8px #6babb544);
+}
+
+/* MAP PREVIEW SECTION */
+
+:global(.home-page .map-preview-section) {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5px 25px 10px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+:global(.home-page .section-heading) {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+:global(.home-page .section-heading h2) {
+  margin: 0;
+  color: #24566b;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+:global(.home-page .section-heading p:not(.eyebrow)) {
+  margin: 5px 0;
+  color: #77929c;
+  font-size: 11px;
+}
+
+:global(.home-page .text-link) {
+  color: #238c83;
+  font-size: 12px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:global(.home-page .text-link:hover) {
+  color: #ed9951;
+}
+
+/* MINI MAP */
+
+:global(.home-page .mini-map) {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-height: 150px;
+  max-height: 260px;
+  overflow: hidden;
+  border: 4px solid white;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 25% 40%, #a8e9d2, transparent 24%),
+    radial-gradient(ellipse at 72% 70%, #9be3d6, transparent 25%),
+    linear-gradient(130deg, #83d5e4, #48b6d1);
+  box-shadow: 0 12px 30px #347d9120;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+:global(.home-page .mini-map:hover) {
+  transform: translateY(-3px);
+}
+
+:global(.home-page .mini-map-sun) {
+  position: absolute;
+  top: 18px;
+  right: 35px;
+  font-size: 27px;
+}
+
+:global(.home-page .mini-island) {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 50px;
+  border: 4px solid #fff0c5;
+  border-radius: 50%;
+  background: #f4d68b;
+  font-size: 23px;
+  box-shadow: 0 8px 0 #a68b4c44;
+}
+
+:global(.home-page .island-a) {
+  bottom: 35px;
+  left: 15%;
+}
+
+:global(.home-page .island-b) {
+  top: 25px;
+  left: 48%;
+}
+
+:global(.home-page .mini-path) {
+  position: absolute;
+  left: 29%;
+  top: 48%;
+  color: white;
+  font-size: 26px;
+  transform: rotate(-20deg);
+}
+
+:global(.home-page .mini-cloud) {
+  position: absolute;
+  top: 15px;
+  left: 72%;
+  font-size: 22px;
+}
+
+:global(.home-page .mini-map-message) {
+  position: absolute;
+  right: 15px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: #ffffffed;
+  color: #315f70;
+}
+
+:global(.home-page .mini-map-message strong) {
+  font-size: 12px;
+}
+
+:global(.home-page .mini-map-message span) {
+  font-size: 10px;
+}
+
+/* PROGRESS */
+
+:global(.home-page .home-progress) {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 15px;
+  background: white;
+  flex-shrink: 0;
+}
+
+:global(.home-page .progress-label) {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+  color: #527585;
+  font-size: 11px;
+}
+
+:global(.home-page .progress-track) {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e4f1ed;
+}
+
+:global(.home-page .progress-fill) {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #35b99a, #f2c66d);
+  transition: width 0.3s ease;
+}
+
+/* FOOTER */
+
+:global(.home-page .footer-note) {
+  padding: 8px 15px;
+  margin: 0;
+  flex-shrink: 0;
+  text-align: center;
+  color: #668b91;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-height: 750px) {
+  :global(.home-page .home-hero) {
+    min-height: 140px;
+    padding-top: 15px;
+  }
+
+  :global(.home-page .home-character) {
+    font-size: 75px;
+  }
+
+  :global(.home-page .hero-copy h1) {
+    font-size: 32px;
+  }
+
+  :global(.home-page .mini-map) {
+    min-height: 120px;
+  }
+
+  :global(.home-page .home-progress) {
+    margin-top: 8px;
+    padding: 9px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  :global(.home-page) {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+
+  :global(.home-page .topbar) {
+    flex-wrap: wrap;
+  }
+
+  :global(.home-page .player-stats) {
+    flex-wrap: wrap;
+  }
+
+  :global(.home-page .home-hero) {
+    min-height: auto;
+    padding: 25px 18px 15px;
+  }
+
+  :global(.home-page .home-character) {
+    display: none;
+  }
+
+  :global(.home-page .map-preview-section) {
+    padding: 10px 18px 20px;
+  }
+
+  :global(.home-page .section-heading) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  :global(.home-page .mini-map) {
+    min-height: 190px;
+  }
+}
