@@ -5,9 +5,10 @@
 
 :global(.adventure-page) {
   position: relative;
+  isolation: isolate;
   width: 100%;
   min-height: 100vh;
-  background: #c5edf0;
+  background: #102b3c;
   overflow-x: hidden;
   overflow-y: visible;
   padding: 0;
@@ -19,16 +20,17 @@
 :global(.map-home-button),
 :global(.map-xp-display) {
   position: fixed;
-  z-index: 9999;
+  z-index: 10;
   top: 15px;
   padding: 10px 16px;
-  border: 1px solid #ffffffaa;
-  border-radius: 30px;
-  background: #ffffffed;
-  color: #315f70;
+  border: 1px solid #b7deeb40;
+  border-radius: 14px;
+  background: #102837db;
+  color: #edf9f7;
   font-size: 12px;
   font-weight: 900;
-  box-shadow: 0 4px 15px #315f7020;
+  box-shadow: 0 6px 24px #143f5140;
+  backdrop-filter: blur(12px);
 }
 
 :global(.map-home-button) {
@@ -51,18 +53,25 @@
 
 :global(.weather-map) {
   position: relative;
+  z-index: 1;
   width: 100%;
   height: 100vh;
   min-height: 100vh;
   margin: 0;
-  padding: 65px 15px 55px;
+  padding: 0;
   overflow-x: hidden;
   overflow-y: scroll;
+  scrollbar-width: none;
+  overflow-anchor: none;
   border: none;
   border-radius: 0;
   box-shadow: none;
-  background: linear-gradient(to top, #b8e5d5, #c5edf0);
+  background: transparent;
   scroll-behavior: auto;
+}
+
+:global(.weather-map::-webkit-scrollbar) {
+  display: none;
 }
 
 /* WEATHER COLORS */
@@ -88,148 +97,138 @@
 :global(.weather-label) {
   position: absolute;
   z-index: 1;
-  left: 18px;
-  padding: 8px 12px;
-  border: 1px solid #ffffff9c;
-  border-radius: 20px;
-  background: #ffffffd9;
-  color: #456b7b;
+  top: calc(var(--sign-scale, 1) * 88px + 12px);
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 10px 15px;
+  border: 1px solid #ffffffb3;
+  border-radius: 24px;
+  background: #102837ed;
+  color: #e2f5ee;
   font-size: 11px;
   font-weight: 900;
+  box-shadow: 0 5px 20px #163c4e33;
 }
 
-:global(.weather-sunny-label) {
-  bottom: 4%;
-}
+/* VOYAGE: a sticky layer of signboards pinned to the 3D islands */
 
-:global(.weather-cloudy-label) {
-  bottom: 29%;
-}
-
-:global(.weather-rainy-label) {
-  bottom: 54%;
-}
-
-:global(.weather-stormy-label) {
-  bottom: 79%;
-}
-
-/* WEATHER DECORATIONS */
-
-:global(.map-sun),
-:global(.map-rain),
-:global(.map-snow) {
-  position: absolute;
-  z-index: 0;
-  font-size: 50px;
-  opacity: 0.8;
+:global(.vertical-island-path) {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  height: 100vh;
+  margin-bottom: -100vh;
+  overflow: hidden;
   pointer-events: none;
 }
 
-:global(.map-sun) {
-  bottom: 7%;
-  right: 10%;
-}
-
-:global(.map-rain) {
-  top: 47%;
-  right: 9%;
-}
-
-:global(.map-snow) {
-  top: 7%;
-  left: 10%;
-}
-
-/* VERTICAL ISLAND PATH */
-
-:global(.vertical-island-path) {
-  position: relative;
-  z-index: 2;
-  min-height: 2050px;
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: space-around;
-  align-items: center;
-  gap: 28px;
-  padding: 20px 0;
+:global(.voyage-track) {
+  pointer-events: none;
 }
 
 :global(.map-stop) {
-  position: relative;
-  width: 100%;
-  min-height: 83px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-:global(.map-stop:nth-child(odd)) {
-  transform: translateX(-100px);
-}
-
-:global(.map-stop:nth-child(even)) {
-  transform: translateX(100px);
-}
-
-:global(.map-stop::after) {
-  content: "";
   position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 50%;
-  width: 190px;
-  border-top: 5px dotted #fff9d5;
-  transform: rotate(-15deg);
-  opacity: 0.8;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+:global(.map-stop[data-placed]) {
+  transition: opacity 0.2s linear;
 }
 
 /* ISLANDS */
 
-:global(.map-island) {
-  position: relative;
-  width: min(310px, 85%);
-  min-height: 115px;
-  padding: 13px;
+:global(.map-island),
+:global(.clouded-world) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  border: 6px solid #fff2c8;
-  border-radius: 48% 52% 45% 55% / 50% 45% 55% 50%;
-  background: var(--island-color);
-  color: #345c65;
-  box-shadow:
-    0 10px 0 #806c4640,
-    0 16px 25px #185d7540;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+  background: transparent;
+  color: #f0fbf7;
+  /* The island's shoreline (the stop's origin) sits between the hit area and the sign. */
+  transform: translate(-50%, calc(var(--island-w, 200px) * -0.6));
+  pointer-events: auto;
 }
 
-:global(.map-island:hover:not(:disabled)) {
-  transform: scale(1.06) translateY(-4px);
+:global(.clouded-world) {
+  pointer-events: none;
+}
+
+:global(.island-hit) {
+  display: block;
+  width: var(--island-w, 200px);
+  height: calc(var(--island-w, 200px) * 0.6);
+  border-radius: 50%;
+}
+
+:global(.map-island) {
+  cursor: pointer;
+}
+
+:global(.map-island .island-sign) {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+:global(.map-island:hover:not(:disabled) .island-sign) {
+  border-color: #c9fff0aa;
+  background: #134055e6;
   box-shadow:
-    0 12px 0 #806c4640,
-    0 20px 30px #185d7540;
+    0 0 22px #9ff3e055,
+    0 10px 28px #06141c66;
+}
+
+:global(.map-island:focus-visible),
+:global(.map-home-button:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  border-radius: 24px;
 }
 
 :global(.map-island:disabled) {
   cursor: not-allowed;
-  filter: grayscale(0.55);
+}
+
+:global(.island-sign) {
+  position: relative;
+  z-index: 1;
+  width: max-content;
+  min-width: 170px;
+  max-width: 240px;
+  padding: 8px 16px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid #d3efe540;
+  border-bottom: 3px solid var(--island-color, #9fb7c0);
+  border-radius: 16px;
+  background: #0f2a38d9;
+  box-shadow:
+    0 10px 28px #06141c66,
+    inset 0 1px 0 #ffffff22;
+  backdrop-filter: blur(10px);
+  scale: var(--sign-scale, 1);
+  transform-origin: top center;
 }
 
 :global(.map-world-number) {
   font-size: 9px;
   font-weight: 900;
   letter-spacing: 2px;
+  color: #bfe9dc;
 }
 
-:global(.map-world-emoji) {
-  font-size: 27px;
-}
-
-:global(.map-island strong) {
+:global(.island-sign strong) {
   font-size: 14px;
   font-weight: 900;
   text-align: center;
@@ -242,31 +241,22 @@
   text-align: center;
 }
 
-:global(.island-complete) {
-  border-color: #fff4a8;
+:global(.island-complete .island-sign) {
+  border-color: #fff4a888;
+  border-bottom-color: #f6d96c;
   box-shadow:
-    0 0 0 5px #f6d96c88,
-    0 10px 0 #806c4640;
+    0 0 0 3px #f6d96c55,
+    0 10px 28px #06141c66;
+}
+
+:global(.island-locked .island-sign) {
+  color: #c4d5da;
 }
 
 /* LOCKED / HIDDEN WORLDS */
 
 :global(.clouded-world) {
-  width: 230px;
-  min-height: 105px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  border-radius: 50%;
-  background: #ffffffb9;
-  color: #7894a4;
-  box-shadow: 0 8px 20px #466c8020;
-}
-
-:global(.clouded-world span) {
-  font-size: 35px;
+  color: #d3e6e9;
 }
 
 :global(.clouded-world strong) {
@@ -275,21 +265,7 @@
 
 :global(.clouded-world small) {
   font-size: 10px;
-}
-
-/* MAP FINISH */
-
-:global(.map-finish) {
-  position: relative;
-  z-index: 2;
-  margin: 30px auto 0;
-  padding: 20px;
-  width: fit-content;
-  border-radius: 20px;
-  background: #ffffffdc;
-  color: #526d87;
-  font-weight: 900;
-  text-align: center;
+  opacity: 0.8;
 }
 
 /* WORLD LESSON MODAL */
@@ -615,31 +591,13 @@
 /* RESPONSIVE */
 
 @media (max-width: 700px) {
-  :global(.weather-map) {
-    min-height: 100vh;
-    padding-left: 5px;
-    padding-right: 5px;
-    border-radius: 0;
-  }
-
-  :global(.vertical-island-path) {
-    min-height: 1880px;
-  }
-
-  :global(.map-stop:nth-child(odd)) {
-    transform: translateX(-35px);
-  }
-
-  :global(.map-stop:nth-child(even)) {
-    transform: translateX(35px);
-  }
-
-  :global(.map-island) {
-    min-height: 105px;
+  :global(.island-sign) {
+    min-width: 140px;
+    max-width: 190px;
+    padding: 7px 12px 8px;
   }
 
   :global(.weather-label) {
-    left: 8px;
     font-size: 9px;
   }
 
@@ -663,6 +621,13 @@
   :global(.challenge-entry) {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.map-stop[data-placed]),
+  :global(.map-island .island-sign) {
+    transition: none;
   }
 }
 

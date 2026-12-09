@@ -1,0 +1,79 @@
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(#548aa1, #a2cec9 45%, #166c76 46%, #0c434f);
+}
+
+.scene[data-period="night"] {
+  background: linear-gradient(#060d20, #20354a 45%, #102d3a 46%, #081d2c);
+}
+
+.scene[data-period="dawn"],
+.scene[data-period="dusk"] {
+  background: linear-gradient(#4c5276, #bd8f80 45%, #354e67 46%, #142e40);
+}
+
+.scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene[data-renderer="fallback"] canvas {
+  display: none;
+}
+
+.conditions {
+  position: fixed;
+  z-index: 5;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  max-width: calc(100% - 40px);
+  padding: 11px 15px;
+  border: 1px solid #d5edf333;
+  border-radius: 12px;
+  color: #e4f3f5;
+  background: #102837d9;
+  box-shadow: 0 8px 32px #07141f33;
+  backdrop-filter: blur(16px);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #91e6cf;
+  box-shadow: 0 0 9px #91e6cf88;
+}
+
+.time {
+  padding-left: 9px;
+  border-left: 1px solid #e4f3f540;
+  color: #b4cbd4;
+  text-transform: capitalize;
+}
+
+.notice {
+  flex-basis: 100%;
+  color: #ffe3b1;
+}
+
+@media (max-width: 600px) {
+  .conditions {
+    bottom: 12px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+}

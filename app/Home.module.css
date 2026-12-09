@@ -1,42 +1,90 @@
-
-/* =====================================
+﻿/* =====================================
    DSA QUEST - HOME PAGE
+   Shares the adventure map's 3D ocean and dark-glass theme.
 ===================================== */
 
 :global(.home-page) {
+  --accent: #f8d98c;
+  --accent-soft: #f8d98c33;
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   height: 100vh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #effdf5, #d6f3f5);
+  gap: clamp(10px, 2.2vh, 20px);
+  padding: 14px 4% 64px;
+  background: #102b3c;
   font-family: Arial, sans-serif;
-  color: #315f70;
+  color: #edf9f7;
+}
+
+:global(.home-page[data-zone="1"]) {
+  --accent: #9fe8d4;
+  --accent-soft: #9fe8d433;
+}
+
+:global(.home-page[data-zone="2"]) {
+  --accent: #91c4f2;
+  --accent-soft: #91c4f233;
+}
+
+:global(.home-page[data-zone="3"]) {
+  --accent: #c3aaff;
+  --accent-soft: #c3aaff33;
+}
+
+:global(.home-page .topbar),
+:global(.home-page .home-hero),
+:global(.home-page .voyage) {
+  position: relative;
+  z-index: 1;
+}
+
+:global(.home-page .glass) {
+  border: 1px solid #b7deeb40;
+  border-radius: 20px;
+  background: #102837d6;
+  box-shadow:
+    0 12px 40px #06141c55,
+    inset 0 1px 0 #ffffff1a;
+  backdrop-filter: blur(14px);
+}
+
+:global(.home-page .eyebrow) {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
 /* HEADER */
 
 :global(.home-page .topbar) {
-  min-height: 58px;
-  padding: 8px 4%;
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 10px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  background: #ffffffd9;
-  border-bottom: 1px solid #dcefe9;
+  border-radius: 16px;
 }
 
 :global(.home-page .brand) {
-  color: #24566b;
-  font-size: 21px;
+  color: #edf9f7;
+  font-size: 20px;
   font-weight: 900;
   text-decoration: none;
   white-space: nowrap;
 }
 
 :global(.home-page .brand b) {
-  color: #269c86;
+  color: var(--accent);
+  transition: color 0.6s;
 }
 
 :global(.home-page .player-stats) {
@@ -47,213 +95,226 @@
 }
 
 :global(.home-page .stat-pill) {
-  padding: 8px 13px;
+  padding: 7px 13px;
+  border: 1px solid #ffffff1f;
   border-radius: 30px;
-  background: #e9f8ef;
-  color: #367b70;
+  background: #ffffff12;
+  color: #e2f5ee;
   font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
 }
 
-/* WELCOME SECTION */
+/* HERO */
 
 :global(.home-page .home-hero) {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1150px;
   margin: 0 auto;
-  padding: 25px 25px 12px;
-  min-height: 175px;
-  flex-shrink: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  align-items: stretch;
+  gap: 24px;
 }
 
 :global(.home-page .hero-copy) {
-  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(14px, 2.8vh, 28px) 30px;
+  animation: rise-in 0.7s ease both;
 }
 
-:global(.home-page .eyebrow) {
-  margin: 0 0 8px;
-  color: #269c86;
-  font-size: 10px;
+:global(.home-page .zone-chip) {
+  display: inline-block;
+  margin: 0 0 clamp(6px, 1.4vh, 14px);
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 30px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 :global(.home-page .hero-copy h1) {
   margin: 0;
-  color: #24566b;
-  font-size: clamp(30px, 3.5vw, 42px);
-  line-height: 1.12;
+  font-size: clamp(24px, min(4vw, 6.2vh), 50px);
+  line-height: 1.08;
   font-weight: 900;
 }
 
 :global(.home-page .hero-copy h1 span) {
-  color: #ed9951;
+  display: block;
+  color: var(--accent);
+  text-shadow: 0 0 28px var(--accent-soft);
 }
 
-:global(.home-page .hero-copy > p:not(.eyebrow)) {
-  max-width: 570px;
-  margin: 10px 0;
-  color: #628493;
-  font-size: 13px;
-  line-height: 1.6;
+:global(.home-page .hero-copy > p:not(.zone-chip)) {
+  max-width: 560px;
+  margin: clamp(6px, 1.4vh, 14px) 0 0;
+  color: #c4dbe1;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-:global(.home-page .home-character) {
-  font-size: 95px;
-  filter: drop-shadow(0 12px 8px #6babb544);
+:global(.home-page .hero-actions) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(10px, 2.2vh, 22px);
 }
 
-/* MAP PREVIEW SECTION */
+:global(.home-page .cta-button) {
+  padding: clamp(9px, 1.5vh, 13px) 22px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #0d2532;
+  font-size: 14px;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 8px 26px var(--accent-soft);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
 
-:global(.home-page .map-preview-section) {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 5px 25px 10px;
-  flex: 1;
-  min-height: 0;
+:global(.home-page .cta-button:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px var(--accent-soft);
+}
+
+:global(.home-page .hero-meta) {
+  color: #a9c4cc;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* CURRENT ISLAND */
+
+:global(.home-page .current-island) {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: clamp(12px, 2.2vh, 18px) 20px clamp(12px, 2.4vh, 20px);
+  color: #edf9f7;
+  text-align: center;
+  text-decoration: none;
+  animation: rise-in 0.7s 0.15s ease both;
+  transition: transform 0.25s;
 }
 
-:global(.home-page .section-heading) {
+:global(.home-page .current-island:hover) {
+  transform: translateY(-4px);
+}
+
+:global(.home-page .current-island svg) {
+  max-width: clamp(130px, 28vh, 260px);
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+:global(.home-page .current-island strong) {
+  font-size: 15px;
+}
+
+:global(.home-page .current-island > span) {
+  color: #a9c4cc;
+  font-size: 11px;
+}
+
+:global(.home-page .current-island .progress-track) {
+  max-width: 220px;
+  margin-top: 4px;
+}
+
+/* VOYAGE */
+
+:global(.home-page .voyage) {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: clamp(10px, 2vh, 16px) 20px;
+  flex-shrink: 0;
+  animation: rise-in 0.7s 0.3s ease both;
+}
+
+:global(.home-page .voyage-heading) {
   display: flex;
   justify-content: space-between;
   align-items: end;
   gap: 15px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
-:global(.home-page .section-heading h2) {
+:global(.home-page .voyage-heading h2) {
   margin: 0;
-  color: #24566b;
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 900;
 }
 
-:global(.home-page .section-heading p:not(.eyebrow)) {
-  margin: 5px 0;
-  color: #77929c;
-  font-size: 11px;
-}
-
-:global(.home-page .text-link) {
-  color: #238c83;
-  font-size: 12px;
-  font-weight: 900;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-:global(.home-page .text-link:hover) {
-  color: #ed9951;
-}
-
-/* MINI MAP */
-
-:global(.home-page .mini-map) {
-  position: relative;
-  display: block;
-  flex: 1;
-  min-height: 150px;
-  max-height: 260px;
-  overflow: hidden;
-  border: 4px solid white;
-  border-radius: 18px;
-  background:
-    radial-gradient(ellipse at 25% 40%, #a8e9d2, transparent 24%),
-    radial-gradient(ellipse at 72% 70%, #9be3d6, transparent 25%),
-    linear-gradient(130deg, #83d5e4, #48b6d1);
-  box-shadow: 0 12px 30px #347d9120;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.2s;
-}
-
-:global(.home-page .mini-map:hover) {
-  transform: translateY(-3px);
-}
-
-:global(.home-page .mini-map-sun) {
-  position: absolute;
-  top: 18px;
-  right: 35px;
-  font-size: 27px;
-}
-
-:global(.home-page .mini-island) {
-  position: absolute;
+:global(.home-page .zone-track) {
   display: grid;
-  place-items: center;
-  width: 70px;
-  height: 50px;
-  border: 4px solid #fff0c5;
-  border-radius: 50%;
-  background: #f4d68b;
-  font-size: 23px;
-  box-shadow: 0 8px 0 #a68b4c44;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-:global(.home-page .island-a) {
-  bottom: 35px;
-  left: 15%;
+:global(.home-page .zone-step) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #ffffff17;
+  border-radius: 14px;
+  background: #ffffff0a;
+  transition: border-color 0.4s, background 0.4s;
 }
 
-:global(.home-page .island-b) {
-  top: 25px;
-  left: 48%;
-}
-
-:global(.home-page .mini-path) {
-  position: absolute;
-  left: 29%;
-  top: 48%;
-  color: white;
-  font-size: 26px;
-  transform: rotate(-20deg);
-}
-
-:global(.home-page .mini-cloud) {
-  position: absolute;
-  top: 15px;
-  left: 72%;
+:global(.home-page .zone-icon) {
   font-size: 22px;
 }
 
-:global(.home-page .mini-map-message) {
-  position: absolute;
-  right: 15px;
-  bottom: 12px;
+:global(.home-page .zone-text) {
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  gap: 5px;
-  padding: 10px 13px;
-  border-radius: 14px;
-  background: #ffffffed;
-  color: #315f70;
+  gap: 2px;
 }
 
-:global(.home-page .mini-map-message strong) {
+:global(.home-page .zone-text b) {
   font-size: 12px;
 }
 
-:global(.home-page .mini-map-message span) {
+:global(.home-page .zone-text small) {
+  color: #a9c4cc;
   font-size: 10px;
 }
 
-/* PROGRESS */
+:global(.home-page .zone-active) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 20px var(--accent-soft);
+}
 
-:global(.home-page .home-progress) {
+:global(.home-page .zone-passed) {
+  border-color: #91e6cf55;
+}
+
+:global(.home-page .zone-ahead) {
+  opacity: 0.55;
+}
+
+:global(.home-page .level-progress) {
   margin-top: 12px;
-  padding: 12px 15px;
-  border-radius: 15px;
-  background: white;
-  flex-shrink: 0;
 }
 
 :global(.home-page .progress-label) {
@@ -261,7 +322,7 @@
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 7px;
-  color: #527585;
+  color: #c4dbe1;
   font-size: 11px;
 }
 
@@ -270,87 +331,106 @@
   height: 8px;
   overflow: hidden;
   border-radius: 20px;
-  background: #e4f1ed;
+  background: #ffffff1a;
 }
 
 :global(.home-page .progress-fill) {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #35b99a, #f2c66d);
+  background: linear-gradient(90deg, #35b99a, var(--accent));
   transition: width 0.3s ease;
 }
 
-/* FOOTER */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
 
-:global(.home-page .footer-note) {
-  padding: 8px 15px;
-  margin: 0;
-  flex-shrink: 0;
-  text-align: center;
-  color: #668b91;
-  font-size: 11px;
+@keyframes float {
+  from { transform: translateY(-5px); }
+  to { transform: translateY(5px); }
 }
 
 /* RESPONSIVE */
 
-@media (max-height: 750px) {
-  :global(.home-page .home-hero) {
-    min-height: 140px;
-    padding-top: 15px;
+@media (max-height: 640px) and (min-width: 861px) {
+  :global(.home-page .hero-copy > p:not(.zone-chip)) {
+    font-size: 12.5px;
+    line-height: 1.4;
   }
 
-  :global(.home-page .home-character) {
-    font-size: 75px;
+  :global(.home-page .zone-chip) {
+    padding: 4px 10px;
+    font-size: 10px;
   }
 
-  :global(.home-page .hero-copy h1) {
-    font-size: 32px;
+  :global(.home-page .topbar) {
+    padding: 7px 16px;
   }
 
-  :global(.home-page .mini-map) {
-    min-height: 120px;
+  :global(.home-page .voyage-heading) {
+    margin-bottom: 8px;
   }
 
-  :global(.home-page .home-progress) {
+  :global(.home-page .voyage-heading h2) {
+    font-size: 16px;
+  }
+
+  :global(.home-page .zone-step) {
+    padding: 6px 10px;
+  }
+
+  :global(.home-page .zone-icon) {
+    font-size: 18px;
+  }
+
+  :global(.home-page .level-progress) {
     margin-top: 8px;
-    padding: 9px 12px;
+  }
+}
+
+@media (max-width: 860px) {
+  :global(.home-page) {
+    height: auto;
+    overflow: visible;
+    padding-bottom: 80px;
+  }
+
+  :global(.home-page .home-hero) {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.home-page .zone-track) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 600px) {
   :global(.home-page) {
-    height: auto;
-    min-height: 100vh;
-    overflow: auto;
+    padding: 10px 12px 80px;
   }
 
   :global(.home-page .topbar) {
     flex-wrap: wrap;
   }
 
-  :global(.home-page .player-stats) {
-    flex-wrap: wrap;
+  :global(.home-page .hero-copy) {
+    padding: 20px 18px;
   }
 
-  :global(.home-page .home-hero) {
-    min-height: auto;
-    padding: 25px 18px 15px;
-  }
-
-  :global(.home-page .home-character) {
-    display: none;
-  }
-
-  :global(.home-page .map-preview-section) {
-    padding: 10px 18px 20px;
-  }
-
-  :global(.home-page .section-heading) {
+  :global(.home-page .voyage-heading) {
     align-items: flex-start;
     flex-direction: column;
   }
+}
 
-  :global(.home-page .mini-map) {
-    min-height: 190px;
+@media (prefers-reduced-motion: reduce) {
+  :global(.home-page .hero-copy),
+  :global(.home-page .current-island),
+  :global(.home-page .current-island svg),
+  :global(.home-page .voyage) {
+    animation: none;
   }
 }

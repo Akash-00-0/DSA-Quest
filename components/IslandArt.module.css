@@ -1,0 +1,151 @@
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.trunk {
+  fill: none;
+  stroke: #8a6a45;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.trunkRings {
+  fill: none;
+  stroke: #c19d6c;
+  stroke-width: 6;
+  stroke-dasharray: 2 5;
+  stroke-linecap: butt;
+}
+
+.crown {
+  transform-origin: 0 0;
+  animation: sway 4.5s ease-in-out infinite alternate;
+}
+
+.leaf {
+  fill: #4fae4f;
+}
+
+.leafDark {
+  fill: #2f8442;
+}
+
+.coconut {
+  fill: #6b4a29;
+}
+
+.grassHighlight {
+  fill: none;
+  stroke: #b6ec98;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.roofLine,
+.pole {
+  fill: none;
+  stroke: #6b4a29;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.flag {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: flutter 1.6s ease-in-out infinite alternate;
+}
+
+.foam {
+  fill: none;
+  stroke: #f4fffd;
+  stroke-width: 2.4;
+  opacity: 0.7;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: foam 3.2s ease-in-out infinite;
+}
+
+.foamOuter {
+  stroke-width: 1.4;
+  opacity: 0.4;
+  animation-delay: -1.6s;
+}
+
+.ripple {
+  fill: none;
+  stroke: #e8fffb;
+  stroke-width: 1.2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 4.8s ease-out infinite;
+}
+
+.sparkles {
+  fill: #ffe68a;
+  animation: twinkle 1.8s ease-in-out infinite alternate;
+}
+
+.mist {
+  fill: #dbe8ee;
+  opacity: 0.82;
+  animation: drift 7s ease-in-out infinite alternate;
+}
+
+.locked {
+  filter: grayscale(0.85) brightness(0.75);
+}
+
+.hidden {
+  filter: grayscale(0.7) brightness(0.9) opacity(0.85);
+}
+
+.hidden .mist {
+  fill: #f2f8fb;
+  opacity: 0.92;
+}
+
+@keyframes sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(6deg); }
+}
+
+@keyframes flutter {
+  from { transform: skewY(-6deg) scaleX(0.92); }
+  to { transform: skewY(5deg) scaleX(1.04); }
+}
+
+@keyframes foam {
+  0%, 100% { transform: scale(0.97); opacity: 0.25; }
+  50% { transform: scale(1.03); opacity: 0.75; }
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.9); opacity: 0.55; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+
+@keyframes drift {
+  from { transform: translateX(-8px); }
+  to { transform: translateX(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crown,
+  .flag,
+  .foam,
+  .ripple,
+  .sparkles,
+  .mist {
+    animation: none;
+  }
+}

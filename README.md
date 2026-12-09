@@ -1,3 +1,23 @@
+## Adventure map graphics
+
+The home page and the map share one lazy-loaded Three.js WebGL ocean
+(`components/WeatherScene.tsx`) behind the learning controls. On the map,
+scrolling sails the camera forward past islands, and each five-world zone
+changes cloud cover, wind, rain, and storm lightning. The home page shows the
+zone (difficulty) of the player's furthest unlocked world, with matching
+weather, headline, and accent colour. On the map, each world is a 3D island in
+the ocean with a flag in its colour, and its sign is pinned to the island's
+shore; locked worlds are greyed out. The home page uses SVG islands
+(`components/IslandArt.tsx`). The ocean, islands, palms, clouds, and sky are
+generated locally; no external model or image service is needed.
+
+Lighting follows the visitor's device clock and updates every minute: dawn
+06:00-08:00, day 08:00-17:00, dusk 17:00-19:00, and night 19:00-06:00.
+Reduced-motion preferences disable continuous motion and lightning. Smaller
+screens use fewer rain particles and a lower pixel ratio. When WebGL is
+unavailable or its context is lost, the map remains usable with a static
+time-of-day background and an explanatory notice.
+
 <<<<<<< HEAD
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 

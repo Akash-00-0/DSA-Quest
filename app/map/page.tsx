@@ -3,6 +3,8 @@
 
 import "./Map.module.css";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { worlds, World } from "@/data/curriculum";
 import {
@@ -13,13 +15,19 @@ import {
   completeLesson,
   completeChallenge,
 } from "@/lib/progress";
+import { zones, zoneForWorld } from "@/lib/zones";
+
+const WeatherScene = dynamic(() => import("@/components/WeatherScene"), { ssr: false });
+
+const weatherClasses = ["sunny", "cloudy", "rainy", "stormy"];
 
 function getWeather(worldId: number) {
-  if (worldId <= 5) return "sunny";
-  if (worldId <= 10) return "cloudy";
-  if (worldId <= 15) return "rainy";
-  return "stormy";
+  return weatherClasses[zoneForWorld(worldId)];
 }
+
+const weatherLabels: Record<number, string> = Object.fromEntries(
+  zones.map((zone) => [zone.firstWorld, `${zone.icon} ${zone.name} · ${zone.range}`])
+);
 
 export default function AdventureMap() {
   const mapRef = useRef<HTMLElement>(null);
@@ -30,12 +38,27 @@ export default function AdventureMap() {
   const [showChallenge, setShowChallenge] = useState(false);
   const [result, setResult] = useState("");
   const [ready, setReady] = useState(false);
+  const [returnHome, setReturnHome] = useState(false);
+  const router = useRouter();
 
-  // Load saved progress
+  // Load saved progress; ?world=N opens that world straight away
   useEffect(() => {
-    setProgress(loadProgress());
+    const saved = loadProgress();
+    setProgress(saved);
     setReady(true);
+
+    const requested = Number(new URLSearchParams(window.location.search).get("world"));
+    const world = worlds.find((item) => item.id === requested);
+    if (world && saved.unlockedWorlds.includes(world.id)) {
+      setSelectedWorld(world);
+      setReturnHome(true);
+    }
   }, []);
+
+  function closeWorld() {
+    setSelectedWorld(null);
+    if (returnHome) router.push("/");
+  }
 
   // Save progress
   useEffect(() => {
@@ -44,19 +67,24 @@ export default function AdventureMap() {
     }
   }, [progress, ready]);
 
-  // Open the map at the bottom (World 1)
+  // Open the map at the player's current world
   useEffect(() => {
     if (!ready) return;
 
-    const scrollToBottom = () => {
-      if (mapRef.current) {
-        mapRef.current.scrollTop = mapRef.current.scrollHeight;
-      }
+    const scrollToCurrent = () => {
+      const map = mapRef.current;
+      if (!map) return;
+      // Scrolling up sails forward: World 1 is at the bottom of the voyage.
+      const current = Math.max(...progress.unlockedWorlds);
+      const range = map.scrollHeight - map.clientHeight;
+      map.scrollTop = (1 - (current - 1) / Math.max(worlds.length - 1, 1)) * range;
     };
 
     requestAnimationFrame(() => {
-      requestAnimationFrame(scrollToBottom);
+      requestAnimationFrame(scrollToCurrent);
     });
+    // Only run once after saved progress loads.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 
   const highestUnlocked = Math.max(...progress.unlockedWorlds);
@@ -97,6 +125,7 @@ export default function AdventureMap() {
 
   return (
     <main className={`adventure-page weather-${getWeather(highestUnlocked)}`}>
+      <WeatherScene mapRef={mapRef} />
       {/* Home Button */}
       <Link href="/" className="map-home-button">
         ← Home
@@ -108,35 +137,13 @@ export default function AdventureMap() {
         <span>⚡ {progress.xp} XP</span>
       </div>
 
-      {/* Adventure Map */}
+      {/* Adventure Map: scrolling sails the 3D camera; each sign is pinned to its island. */}
       <section className="weather-map" ref={mapRef}>
-        <div className="weather-label weather-sunny-label">
-          ☀️ Beginner shores · Worlds 1–5
-        </div>
-
-        <div className="weather-label weather-cloudy-label">
-          🌤️ Windy islands · Worlds 6–10
-        </div>
-
-        <div className="weather-label weather-rainy-label">
-          🌧️ Stormy ocean · Worlds 11–15
-        </div>
-
-        <div className="weather-label weather-stormy-label">
-          ⛈️ Expert peaks · Worlds 16–20
-        </div>
-
-        <div className="map-sun">☀️</div>
-        <div className="map-rain">🌧️</div>
-        <div className="map-snow">❄️</div>
-
-        {/* World Path */}
         <div className="vertical-island-path">
           {worlds.map((world) => {
             const unlocked = progress.unlockedWorlds.includes(world.id);
             const visible = world.id <= visibleThrough;
             const completed = progress.completedChallenges.includes(world.id);
-
             const lessonsDone = world.lessons.filter((lesson) =>
               progress.completedLessons.includes(lesson.id)
             ).length;
@@ -144,8 +151,18 @@ export default function AdventureMap() {
             return (
               <div
                 className={`map-stop weather-${getWeather(world.id)}`}
+                data-world={world.id}
+                data-color={world.color}
+                data-state={
+                  !visible ? "hidden" : completed ? "complete" : unlocked ? "open" : "locked"
+                }
                 key={world.id}
               >
+                {weatherLabels[world.id] && (
+                  <div className="weather-label">
+                    {weatherLabels[world.id]}
+                  </div>
+                )}
                 {visible ? (
                   <button
                     className={`map-island ${
@@ -157,46 +174,48 @@ export default function AdventureMap() {
                     disabled={!unlocked}
                     onClick={() => selectWorld(world)}
                   >
-                    <span className="map-world-number">
-                      WORLD {world.id}
-                    </span>
+                    <span className="island-hit" aria-hidden="true" />
 
-                    <span className="map-world-emoji">
-                      {unlocked ? world.emoji : "🔒"}
-                    </span>
+                    <span className="island-sign">
+                      <span className="map-world-number">
+                        {unlocked ? world.emoji : "🔒"} WORLD {world.id}
+                      </span>
 
-                    <strong>{world.title}</strong>
+                      <strong>{world.title}</strong>
 
-                    <span className="map-world-status">
-                      {completed
-                        ? "⭐ Challenge passed"
-                        : unlocked
-                        ? `${lessonsDone}/${world.lessons.length} lessons`
-                        : "Locked"}
+                      <span className="map-world-status">
+                        {completed
+                          ? "⭐ Challenge passed"
+                          : unlocked
+                          ? `${lessonsDone}/${world.lessons.length} lessons`
+                          : "Locked"}
+                      </span>
                     </span>
                   </button>
                 ) : (
                   <div className="clouded-world">
-                    <span>☁️</span>
-                    <strong>Unknown world</strong>
-                    <small>Explore further to reveal it</small>
+                    <span className="island-hit" aria-hidden="true" />
+                    <span className="island-sign">
+                      <strong>Unknown island</strong>
+                      <small>Sail further to reveal it</small>
+                    </span>
                   </div>
                 )}
               </div>
             );
           })}
         </div>
-
-        <div className="map-finish">
-          🏔️ The summit is waiting for you!
-        </div>
+        <div
+          className="voyage-track"
+          style={{ height: `${100 + (worlds.length - 1) * 45}vh` }}
+        />
       </section>
 
       {/* World Learning Modal */}
       {selectedWorld && (
         <div
           className="modal-backdrop"
-          onClick={() => setSelectedWorld(null)}
+          onClick={closeWorld}
         >
           <section
             className="world-modal"
@@ -204,7 +223,7 @@ export default function AdventureMap() {
           >
             <button
               className="close-button"
-              onClick={() => setSelectedWorld(null)}
+              onClick={closeWorld}
             >
               ×
             </button>
