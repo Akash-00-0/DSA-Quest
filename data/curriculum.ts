@@ -1,3 +1,4 @@
+import { worldChallenges } from "./worldChallenges";
 
 export type Lesson = {
   id: string;
@@ -32,7 +33,7 @@ const makeLessons = (worldId: number, titles: string[]): Lesson[] =>
     xp: 20,
   }));
 
-export const worlds: World[] = [
+const curriculum: World[] = [
   {
     id: 1,
     title: "Programming Foundations",
@@ -562,3 +563,8 @@ export const worlds: World[] = [
     challenge: [],
   },
 ];
+
+export const worlds: World[] = curriculum.map((world) => ({
+  ...world,
+  challenge: world.id === 1 ? world.challenge : worldChallenges[world.id],
+}));

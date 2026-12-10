@@ -3,10 +3,10 @@
 
 import "./Map.module.css";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
-import { worlds, World } from "@/data/curriculum";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { worlds, World, Lesson } from "@/data/curriculum";
 import {
   INITIAL_PROGRESS,
   SavedProgress,
@@ -16,6 +16,8 @@ import {
   completeChallenge,
 } from "@/lib/progress";
 import { zones, zoneForWorld } from "@/lib/zones";
+import { useClientReady } from "@/lib/useClientReady";
+import LessonView from "@/components/worlds/WorldLessonView";
 
 const WeatherScene = dynamic(() => import("@/components/WeatherScene"), { ssr: false });
 
@@ -30,34 +32,49 @@ const weatherLabels: Record<number, string> = Object.fromEntries(
 );
 
 export default function AdventureMap() {
-  const mapRef = useRef<HTMLElement>(null);
+  return (
+    <Suspense fallback={null}>
+      <AdventureMapRoute />
+    </Suspense>
+  );
+}
 
-  const [progress, setProgress] = useState<SavedProgress>(INITIAL_PROGRESS);
-  const [selectedWorld, setSelectedWorld] = useState<World | null>(null);
+function AdventureMapRoute() {
+  const ready = useClientReady();
+  const requestedWorld = useSearchParams().get("world");
+  return (
+    <AdventureMapContent
+      key={`${ready}-${requestedWorld}`}
+      ready={ready}
+      requestedWorld={requestedWorld}
+    />
+  );
+}
+
+function AdventureMapContent({ ready, requestedWorld }: { ready: boolean; requestedWorld: string | null }) {
+  const mapRef = useRef<HTMLElement>(null);
+  const modalRef = useRef<HTMLElement>(null);
+
+  const [progress, setProgress] = useState<SavedProgress>(
+    () => ready ? loadProgress() : INITIAL_PROGRESS
+  );
+  const [initialWorld] = useState<World | null>(() => {
+    if (!ready) return null;
+    const requested = Number(requestedWorld);
+    const world = worlds.find((item) => item.id === requested);
+    return world && progress.unlockedWorlds.includes(world.id) ? world : null;
+  });
+  const [selectedWorld, setSelectedWorld] = useState<World | null>(initialWorld);
+  const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
   const [answers, setAnswers] = useState<number[]>([]);
   const [showChallenge, setShowChallenge] = useState(false);
   const [result, setResult] = useState("");
-  const [ready, setReady] = useState(false);
-  const [returnHome, setReturnHome] = useState(false);
   const router = useRouter();
-
-  // Load saved progress; ?world=N opens that world straight away
-  useEffect(() => {
-    const saved = loadProgress();
-    setProgress(saved);
-    setReady(true);
-
-    const requested = Number(new URLSearchParams(window.location.search).get("world"));
-    const world = worlds.find((item) => item.id === requested);
-    if (world && saved.unlockedWorlds.includes(world.id)) {
-      setSelectedWorld(world);
-      setReturnHome(true);
-    }
-  }, []);
 
   function closeWorld() {
     setSelectedWorld(null);
-    if (returnHome) router.push("/");
+    setSelectedLesson(null);
+    if (initialWorld) router.push("/");
   }
 
   // Save progress
@@ -94,6 +111,7 @@ export default function AdventureMap() {
     if (!progress.unlockedWorlds.includes(world.id)) return;
 
     setSelectedWorld(world);
+    setSelectedLesson(null);
     setAnswers([]);
     setResult("");
     setShowChallenge(false);
@@ -103,8 +121,13 @@ export default function AdventureMap() {
     setProgress((current) => completeLesson(current, lessonId, xp));
   }
 
+  function showLesson(lesson: Lesson | null) {
+    setSelectedLesson(lesson);
+    modalRef.current?.scrollTo({ top: 0 });
+  }
+
   function submitChallenge() {
-    if (!selectedWorld || answers.length !== 3) return;
+    if (!selectedWorld || selectedWorld.challenge.some((_, index) => answers[index] === undefined)) return;
 
     const passed = selectedWorld.challenge.every(
       (question, index) => question.answer === answers[index]
@@ -113,7 +136,7 @@ export default function AdventureMap() {
     if (passed) {
       if (!progress.completedChallenges.includes(selectedWorld.id)) {
         setProgress((current) =>
-          completeChallenge(current, selectedWorld.id)
+          completeChallenge(current, selectedWorld.id, worlds.find((world) => world.id === selectedWorld.id + 1)?.id)
         );
       }
 
@@ -219,6 +242,7 @@ export default function AdventureMap() {
         >
           <section
             className="world-modal"
+            ref={modalRef}
             onClick={(event) => event.stopPropagation()}
           >
             <button
@@ -228,7 +252,16 @@ export default function AdventureMap() {
               ×
             </button>
 
-            {!showChallenge ? (
+            {selectedLesson ? (
+              <LessonView
+                key={selectedLesson.id}
+                world={selectedWorld}
+                lesson={selectedLesson}
+                done={progress.completedLessons.includes(selectedLesson.id)}
+                onComplete={() => markLesson(selectedLesson.id, selectedLesson.xp)}
+                onBack={() => showLesson(null)}
+              />
+            ) : !showChallenge ? (
               <>
                 <div className="modal-world-icon">
                   {selectedWorld.emoji}
@@ -260,18 +293,8 @@ export default function AdventureMap() {
                           <span>{lesson.description}</span>
                         </div>
 
-                        <button
-                          className={
-                            done ? "done-button" : "lesson-button"
-                          }
-                          disabled={done}
-                          onClick={() =>
-                            markLesson(lesson.id, lesson.xp)
-                          }
-                        >
-                          {done
-                            ? "Completed"
-                            : `Complete +${lesson.xp} XP`}
+                        <button className="lesson-button" onClick={() => showLesson(lesson)}>
+                          {done ? "Review topic" : "Open topic"}
                         </button>
                       </div>
                     );
@@ -283,8 +306,8 @@ export default function AdventureMap() {
                   <div>
                     <b>🏆 Final world challenge</b>
                     <p>
-                      Pass one Easy, one Medium and one Hard question to
-                      unlock the next world.
+                      Pass one Easy, one Medium and one Hard question
+                      {selectedWorld.id === worlds.length ? " to complete your voyage." : " to unlock the next world."}
                     </p>
                   </div>
 
@@ -323,8 +346,9 @@ export default function AdventureMap() {
                 <h2>Ready for your challenge? 🏆</h2>
 
                 <p className="modal-description">
-                  Answer all three questions correctly to unlock the next
-                  world.
+                  {selectedWorld.id === worlds.length
+                    ? "Answer all three questions correctly to complete your voyage."
+                    : "Answer all three questions correctly to unlock the next world."}
                 </p>
 
                 {/* Quiz Questions */}
@@ -376,7 +400,9 @@ export default function AdventureMap() {
 
                 {result === "success" && (
                   <div className="result success-result">
-                    🎉 Excellent! Your next world is unlocked!
+                    {selectedWorld.id === worlds.length
+                      ? "🎉 Excellent! You completed the final world!"
+                      : "🎉 Excellent! Your next world is unlocked!"}
                   </div>
                 )}
 
@@ -397,10 +423,7 @@ export default function AdventureMap() {
 
                   <button
                     className="primary-button"
-                    disabled={
-                      answers.length !== 3 ||
-                      answers.some((answer) => answer === undefined)
-                    }
+                  disabled={selectedWorld.challenge.some((_, index) => answers[index] === undefined)}
                     onClick={submitChallenge}
                   >
                     Submit answers

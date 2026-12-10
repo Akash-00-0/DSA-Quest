@@ -55,14 +55,15 @@ export function completeLesson(
 
 export function completeChallenge(
   progress: SavedProgress,
-  worldId: number
+  worldId: number,
+  nextWorldId?: number
 ): SavedProgress {
-  const nextWorld = worldId + 1;
-
   return {
     ...progress,
     xp: progress.xp + 100,
     completedChallenges: [...new Set([...progress.completedChallenges, worldId])],
-    unlockedWorlds: [...new Set([...progress.unlockedWorlds, nextWorld])],
+    unlockedWorlds: nextWorldId === undefined
+      ? progress.unlockedWorlds
+      : [...new Set([...progress.unlockedWorlds, nextWorldId])],
   };
 }

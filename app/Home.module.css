@@ -259,6 +259,37 @@
   font-weight: 900;
 }
 
+:global(.home-page .progress-controls) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:global(.home-page .progress-controls button) {
+  padding: 6px 10px;
+  border: 1px solid #b7deeb80;
+  border-radius: 9px;
+  background: #102837;
+  color: #edf9f7;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+:global(.home-page .progress-controls button:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+:global(.home-page .progress-controls button:disabled) {
+  opacity: 0.5;
+}
+
+:global(.home-page .progress-message) {
+  margin: 0 0 8px;
+  color: #edf9f7;
+  font-size: 11px;
+}
+
 :global(.home-page .zone-track) {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

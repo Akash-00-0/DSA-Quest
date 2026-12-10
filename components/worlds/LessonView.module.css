@@ -1,0 +1,159 @@
+.lesson {
+  line-height: 1.65;
+}
+
+.back {
+  margin-bottom: 20px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #187762;
+  font-weight: 800;
+  text-align: left;
+}
+
+.eyebrow {
+  color: #269c86;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.tabs button {
+  padding: 9px 14px;
+  border: 1px solid #cfe7dc;
+  border-radius: 10px;
+  background: #f4faf6;
+  color: #315f70;
+  font-weight: 800;
+}
+
+.tabs button[aria-pressed="true"] {
+  border-color: #187762;
+  background: #187762;
+  color: white;
+}
+
+.content {
+  color: #315f70;
+  font-size: 15px;
+}
+
+.content h3 {
+  margin: 20px 0 8px;
+  color: #24566b;
+  font-size: 17px;
+}
+
+.content p {
+  margin: 8px 0 12px;
+}
+
+.content pre {
+  overflow-x: auto;
+  padding: 14px;
+  border-radius: 10px;
+  background: #163743;
+  color: #f0fbf7;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.content label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 800;
+}
+
+.content textarea {
+  width: 100%;
+  min-height: 220px;
+  padding: 12px;
+  border: 1px solid #a9cec0;
+  border-radius: 10px;
+  background: white;
+  color: #234b59;
+  resize: vertical;
+}
+
+.noteStatus {
+  color: #527585;
+  font-size: 12px;
+}
+
+.error {
+  color: #a32626;
+  font-weight: 700;
+}
+
+.question {
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px solid #dcebe4;
+  border-radius: 12px;
+  background: #f8fcf8;
+}
+
+.question h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.question summary {
+  color: #187762;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.links {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #dcebe4;
+  border-radius: 10px;
+}
+
+.links a {
+  color: #187762;
+  font-weight: 800;
+}
+
+.links span {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.complete {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #dcebe4;
+}
+
+.complete :global(.lesson-button),
+.complete :global(.done-button) {
+  margin-left: 0;
+}
+
+.lesson button:focus-visible,
+.lesson a:focus-visible,
+.lesson textarea:focus-visible {
+  outline: 3px solid #269c86;
+  outline-offset: 3px;
+}

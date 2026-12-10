@@ -1,3 +1,35 @@
+# DSA-Quest
+
+## Learning
+
+Open any topic to keep personal notes and access the practice section. All 20
+worlds have study material, Java examples or clearly labelled illustrations, and
+original exercises. Selected topics link to relevant free LeetCode problems;
+harder links may require concepts from later lessons.
+Notes save automatically in this browser on this device and can be lost when
+browser data is cleared. The Practice tab explains how to work locally until
+an in-app Java editor and compiler are available. Mark topics complete
+manually to earn XP and unlock each world's challenge.
+
+On the home page, **Unlock all worlds** opens every world for testing without
+changing XP or completion. **Reset progress** asks for confirmation, then resets
+XP and unlocked and completed content while keeping personal notes.
+
+## World organization
+
+Each `components/worlds/world-01` through `world-20` folder contains that
+world's `LessonView.tsx` layout and `lessons.ts` study content. Edit a world's
+layout independently when its design changes. The lesson tab content, notes
+handling and default styles are shared in `components/worlds`; changes there
+affect every world. `WorldLessonView.tsx` selects the correct world layout,
+while `data/curriculum.ts` defines the map's world and topic list.
+
+For further reading on selected data structures, see Princeton's
+[trie guide](https://algs4.cs.princeton.edu/52trie/) and CP-Algorithms'
+guides to [segment trees](https://cp-algorithms.com/data_structures/segment_tree.html),
+[sparse tables](https://cp-algorithms.com/data_structures/sparse-table.html)
+and [square-root decomposition](https://cp-algorithms.com/data_structures/sqrt_decomposition.html).
+
 ## Adventure map graphics
 
 The home page and the map share one lazy-loaded Three.js WebGL ocean
@@ -18,7 +50,6 @@ screens use fewer rain particles and a lower pixel ratio. When WebGL is
 unavailable or its context is lost, the map remains usable with a static
 time-of-day background and an explanatory notice.
 
-<<<<<<< HEAD
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
@@ -55,6 +86,3 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-=======
-# DSA-Quest
->>>>>>> 2785a3207e56db79603a6879e448a2798293d2c2

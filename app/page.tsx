@@ -2,20 +2,45 @@
 import "./Home.module.css";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { worlds } from "@/data/curriculum";
-import { INITIAL_PROGRESS, SavedProgress, loadProgress } from "@/lib/progress";
+import { INITIAL_PROGRESS, loadProgress, saveProgress } from "@/lib/progress";
+import { useClientReady } from "@/lib/useClientReady";
 import { zones, zoneForWorld } from "@/lib/zones";
 import IslandArt from "@/components/IslandArt";
 
 const WeatherScene = dynamic(() => import("@/components/WeatherScene"), { ssr: false });
 
 export default function Home() {
-  const [progress, setProgress] = useState<SavedProgress>(INITIAL_PROGRESS);
+  const ready = useClientReady();
+  return <HomeContent key={String(ready)} ready={ready} />;
+}
 
-  useEffect(() => {
-    setProgress(loadProgress());
-  }, []);
+function HomeContent({ ready }: { ready: boolean }) {
+  const [progress, setProgress] = useState(() => ready ? loadProgress() : INITIAL_PROGRESS);
+  const [progressMessage, setProgressMessage] = useState("");
+
+  function resetProgress() {
+    if (!window.confirm("Reset XP, completed lessons, challenges, and unlocked worlds? Your notes will be kept.")) return;
+    try {
+      saveProgress(INITIAL_PROGRESS);
+      setProgress(INITIAL_PROGRESS);
+      setProgressMessage("Progress reset. Your notes were kept.");
+    } catch {
+      setProgressMessage("Progress could not be reset. Check your browser storage settings.");
+    }
+  }
+
+  function unlockAllWorlds() {
+    try {
+      const next = { ...progress, unlockedWorlds: worlds.map((world) => world.id) };
+      saveProgress(next);
+      setProgress(next);
+      setProgressMessage("All worlds unlocked for testing. XP and completion are unchanged.");
+    } catch {
+      setProgressMessage("Worlds could not be unlocked. Check your browser storage settings.");
+    }
+  }
 
   const level = Math.floor(progress.xp / 200) + 1;
   const progressPercent = Math.min(100, (progress.xp % 200) / 2);
@@ -73,7 +98,7 @@ export default function Home() {
           className="current-island glass"
           style={{ "--island-color": currentWorld.color } as React.CSSProperties}
         >
-          <p className="eyebrow">CURRENT ISLAND</p>
+          <p className="eyebrow">MAP</p>
           <IslandArt seed={currentWorld.id} color={currentWorld.color} state="open" />
           <strong>
             {currentWorld.emoji} World {currentWorld.id}: {currentWorld.title}
@@ -93,7 +118,12 @@ export default function Home() {
             <p className="eyebrow">YOUR VOYAGE</p>
             <h2>The Great DSA Ocean</h2>
           </div>
+          <div className="progress-controls">
+            <button type="button" disabled={!ready} onClick={unlockAllWorlds}>Unlock all worlds</button>
+            <button type="button" disabled={!ready} onClick={resetProgress}>Reset progress</button>
+          </div>
         </div>
+        {progressMessage && <p className="progress-message" role="status">{progressMessage}</p>}
 
         <ol className="zone-track">
           {zones.map((item) => {
