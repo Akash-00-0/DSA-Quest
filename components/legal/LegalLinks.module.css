@@ -1,0 +1,16 @@
+.links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 14px;
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  color: #e2f5ee;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.links a:focus-visible { outline: 3px solid #9fe8d4; outline-offset: 3px; }

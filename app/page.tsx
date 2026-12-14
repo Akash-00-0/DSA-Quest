@@ -9,6 +9,7 @@ import { useClientReady } from "@/lib/useClientReady";
 import { zones, zoneForWorld } from "@/lib/zones";
 import IslandArt from "@/components/IslandArt";
 import accountStyles from "@/components/auth/AccountLink.module.css";
+import legalStyles from "@/components/legal/LegalLinks.module.css";
 
 const WeatherScene = dynamic(() => import("@/components/WeatherScene"), { ssr: false });
 
@@ -159,6 +160,10 @@ function HomeContent({ ready }: { ready: boolean }) {
           </div>
         </div>
       </section>
+      <nav className={legalStyles.links} aria-label="Legal information">
+        <Link href="/privacy">Privacy Policy</Link>
+        <Link href="/terms">Terms of Service</Link>
+      </nav>
     </main>
   );
 }

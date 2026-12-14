@@ -49,6 +49,24 @@ For Vercel, add `NEXT_PUBLIC_SUPABASE_URL` and
 `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in Project Settings > Environment
 Variables for each applicable environment, and redeploy after changes.
 
+## Google consent screen
+
+The application has draft pages at `/privacy` and `/terms`; review their
+accuracy and obtain appropriate legal review before publishing or submitting
+them to Google. Update the policy whenever data handling changes. The homepage
+already exists and links to both pages. After deploying and verifying the pages
+are publicly accessible, enter these URLs in the Google Auth Platform:
+
+- Homepage: `https://dsa-quest-sigma.vercel.app/`
+- Privacy policy: `https://dsa-quest-sigma.vercel.app/privacy`
+- Terms of service: `https://dsa-quest-sigma.vercel.app/terms`
+
+The consent-screen logo is `public/dsa-quest-google-logo.png`, a 120 x 120 PNG
+under 1 MB. Google may require a domain you own and can verify; a Vercel
+subdomain does not by itself establish ownership of `vercel.app`. Follow
+Google's current verification requirements and use a verified custom domain
+if needed. These files do not deploy the site or complete Google's review.
+
 ## World organization
 
 Each `components/worlds/world-01` through `world-20` folder contains that

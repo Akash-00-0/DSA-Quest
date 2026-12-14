@@ -165,6 +165,7 @@ export default function AuthForm({ mode, initialError = "" }: { mode: Mode; init
             mode === "signup" ? <>Already have an account? <Link href="/login">Sign in</Link></> :
               mode === "reset" ? <Link href="/account">Go to your account</Link> : <Link href="/login">Back to sign in</Link>}
         </p>
+        <p className={styles.footer}><Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Terms of Service</Link></p>
       </section>
     </main>
   );
