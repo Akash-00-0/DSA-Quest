@@ -10,36 +10,37 @@ export default function PrivacyPage() {
       <article className={styles.content}>
         <Link href="/" className={styles.brand}>🧭 DSA QUEST</Link>
         <h1>Privacy Policy</h1>
-        <p>Draft prepared December 14, 2026</p>
-        <p className={styles.draft}>This policy is a draft for the DSA Quest operator to review before publication.</p>
+        <p>Last updated: December 14, 2026</p>
 
-        <h2>About DSA Quest</h2>
-        <p>DSA Quest is a learning application operated by DSA Quest. This policy describes how the current application handles information when you browse, learn or use an account.</p>
+        <h2>About this policy</h2>
+        <p>DSA Quest is a learning application operated by DSA Quest. This policy explains how the application currently handles information when you use its learning features or an account.</p>
 
-        <h2>Information we handle</h2>
-        <ul>
-          <li>When you register with email, you provide your name, email address and password. Supabase Authentication manages passwords; DSA Quest does not store passwords in its profile table.</li>
-          <li>If you choose Google sign-in, Google and Supabase provide account information such as your name, email address and profile picture, when available. We use this information to authenticate you and create your profile.</li>
-          <li>Your learning progress and personal notes are currently saved in your browser on your device, including when you are signed in. Other people using the same browser may be able to access them. Clearing browser data may remove them.</li>
-          <li>When you contact us, we receive the information you include in your message. Service providers may also process technical information such as IP addresses and request logs to operate and secure the service.</li>
-        </ul>
+        <h2>Email and password accounts</h2>
+        <p>When you register, you provide your full name, email address and password. DSA Quest sends these to Supabase Authentication to create your account. Supabase Auth manages your password, email confirmation, sign-in and password reset; DSA Quest does not store your password in its own profile or other application tables.</p>
+        <p>Supabase Auth assigns an account ID. The application&apos;s database setup creates a profile linked to that ID, with your name, email address and account timestamps. Your name and email are used to identify and display your account.</p>
 
-        <h2>How information is used and shared</h2>
-        <p>We use account information to provide sign-in, maintain sessions, display your account details and respond to requests. Supabase provides authentication and database hosting; Google provides sign-in when you choose it; Vercel hosts the application. These providers process information as needed to provide their services. External learning links lead to third-party sites with their own privacy practices.</p>
-        <p>Google account information is used for authentication and your DSA Quest profile. It is not used to access your Google Drive, Gmail or other Google services.</p>
+        <h2>Google sign-in and Google user data</h2>
+        <p>If you choose Continue with Google, you sign in with Google through Supabase Auth. Google provides account identity information to Supabase, including an account identifier and, where available, your name, email address and profile picture URL. Supabase uses this information to authenticate you; the DSA Quest profile stores the name, email and picture URL when provided. The current account page displays your name and email.</p>
+        <p>DSA Quest uses this information to identify your account, establish your session and create or display your profile. It does not use Google user data for advertising or unrelated purposes. The application does not request access to your Gmail, Google Drive or other Google services.</p>
 
-        <h2>Cookies and browser storage</h2>
-        <p>Authentication uses browser cookies to maintain your session. DSA Quest also uses browser local storage for learning progress and notes. Clearing these may sign you out or permanently remove locally saved data.</p>
+        <h2>Where learning data is stored</h2>
+        <p>Currently, your XP, completed topics, unlocked worlds and completed challenges are stored in your browser&apos;s local storage on your device. Personal notes are also stored in that browser, by topic. This applies even when you sign in: the app does not currently sync that progress or those notes to your account or across devices.</p>
+        <p>People who can use the same browser may be able to see or change this local data. Clearing browser site data can remove it. The homepage&apos;s reset-progress action resets local progress but does not delete notes.</p>
+        <p>The Supabase database schema includes tables for account progress, notes and problem status, and creates an initial progress record with a new account. The current learning interface does not save your learning progress, notes or problem-solving status to those tables, and it does not track solved coding questions.</p>
 
-        <h2>Retention and your choices</h2>
-        <p>Account information is retained while your account exists or as needed to operate the service and handle legal or security obligations. To request access to, correction of or deletion of your account information, contact us. Depending on your location, applicable law may provide additional rights. You can remove locally stored progress and notes by clearing your browser&apos;s site data.</p>
-        <p>Resetting progress in the current app leaves notes intact. Account-specific progress and note synchronization are not yet available; this policy should be updated if that changes.</p>
+        <h2>Sessions and service providers</h2>
+        <p>Supabase Auth uses session information stored in browser cookies to keep you signed in. Your account and profile information are stored by Supabase. Google processes your information when you choose Google sign-in, and Vercel hosts the website. These services receive information needed to provide their respective services; they may process technical information such as IP addresses and request logs.</p>
+        <p>DSA Quest shares Google user data with Supabase as part of authentication and account storage, and the website is served through Vercel. Links to external learning sites take you to services governed by their own privacy practices.</p>
 
-        <h2>Security and changes</h2>
-        <p>We use Supabase Authentication and access controls intended to restrict account data to its owner. No online service can guarantee absolute security. We may update this policy as the service changes.</p>
+        <h2>Account security</h2>
+        <p>Supabase Auth manages authentication, and the account page checks your session before displaying profile information. The application&apos;s Supabase database migration enables Row Level Security policies intended to restrict profile, progress, note and problem-status records to their authenticated owner. These controls apply to the Supabase tables when the migration has been applied; they do not protect notes or progress stored in a shared browser. No security measure can guarantee absolute protection.</p>
 
-        <h2>Contact</h2>
-        <p>Email DSA Quest at <a href="mailto:akash00100singh@gmail.com">akash00100singh@gmail.com</a> with privacy questions or requests.</p>
+        <h2>Access, correction and deletion requests</h2>
+        <p>To request access to, correction of or deletion of your account information, email <a href="mailto:akash00100singh@gmail.com">akash00100singh@gmail.com</a>. The application does not currently offer an in-app account deletion or profile editing feature. Account requests do not automatically remove information stored in your browser; you can clear your browser&apos;s site data to remove local progress and notes.</p>
+        <p>Depending on your location, you may have additional rights under applicable law. If you contact us, we receive the information in your message so that we can respond.</p>
+
+        <h2>Changes and contact</h2>
+        <p>We may update this policy when the service or its data practices change. For privacy questions or requests, contact DSA Quest at <a href="mailto:akash00100singh@gmail.com">akash00100singh@gmail.com</a>.</p>
         <nav className={styles.links} aria-label="Legal links"><Link href="/">Home</Link><Link href="/terms">Terms of Service</Link></nav>
       </article>
     </main>

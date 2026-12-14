@@ -160,10 +160,12 @@ function HomeContent({ ready }: { ready: boolean }) {
           </div>
         </div>
       </section>
-      <nav className={legalStyles.links} aria-label="Legal information">
-        <Link href="/privacy">Privacy Policy</Link>
-        <Link href="/terms">Terms of Service</Link>
-      </nav>
+      <footer className={legalStyles.links}>
+        <nav aria-label="Legal information">
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/terms">Terms of Service</Link>
+        </nav>
+      </footer>
     </main>
   );
 }

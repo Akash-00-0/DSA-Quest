@@ -51,9 +51,9 @@ Variables for each applicable environment, and redeploy after changes.
 
 ## Google consent screen
 
-The application has draft pages at `/privacy` and `/terms`; review their
-accuracy and obtain appropriate legal review before publishing or submitting
-them to Google. Update the policy whenever data handling changes. The homepage
+The application has a privacy policy at `/privacy` and draft terms at `/terms`;
+review their accuracy and obtain appropriate legal review before publishing or
+submitting them to Google. Update the policy whenever data handling changes. The homepage
 already exists and links to both pages. After deploying and verifying the pages
 are publicly accessible, enter these URLs in the Google Auth Platform:
 
