@@ -17,6 +17,7 @@
 
 # environment variables
 .env*
+!.env.example
 
 # misc
 .DS_Store

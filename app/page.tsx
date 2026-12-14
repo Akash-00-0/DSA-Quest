@@ -8,6 +8,7 @@ import { INITIAL_PROGRESS, loadProgress, saveProgress } from "@/lib/progress";
 import { useClientReady } from "@/lib/useClientReady";
 import { zones, zoneForWorld } from "@/lib/zones";
 import IslandArt from "@/components/IslandArt";
+import accountStyles from "@/components/auth/AccountLink.module.css";
 
 const WeatherScene = dynamic(() => import("@/components/WeatherScene"), { ssr: false });
 
@@ -70,6 +71,7 @@ function HomeContent({ ready }: { ready: boolean }) {
           <div className="stat-pill">
             🏝️ {progress.unlockedWorlds.length}/20 Worlds
           </div>
+          <Link href="/account" className={accountStyles.link}>Account</Link>
         </div>
       </header>
 

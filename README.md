@@ -15,6 +15,40 @@ On the home page, **Unlock all worlds** opens every world for testing without
 changing XP or completion. **Reset progress** asks for confirmation, then resets
 XP and unlocked and completed content while keeping personal notes.
 
+## Accounts
+
+Apply the SQL migration in `supabase/migrations` to your Supabase project before
+using accounts. It creates profiles when users sign up; the app never writes
+passwords to a custom table. Copy `.env.example` to `.env.local` and fill in
+the project URL and publishable key from Supabase's Connect dialog. A legacy
+`NEXT_PUBLIC_SUPABASE_ANON_KEY` may be used instead of the publishable key.
+Never put a service-role or secret key in these public variables. Restart the
+development server after changing environment variables.
+
+Enable email authentication and Google in Supabase. Under Authentication > URL
+Configuration, allow `http://localhost:3000/auth/callback` and
+`http://localhost:3000/auth/callback?next=/reset-password` for local use.
+Add the corresponding HTTPS URLs for deployed environments and set the Site
+URL to the production origin. Configure Google with the Supabase provider
+callback URL (not the app's callback) as its OAuth redirect URI.
+
+Email confirmations and password recovery use a PKCE link: request and open
+the link in the same browser and device. Supabase's default email service is
+restricted to project-team addresses and is rate-limited; configure custom SMTP
+to send to other users. If email confirmation is enabled, signup will ask users
+to confirm before signing in. Supabase may deliberately conceal whether an
+email is already registered.
+
+The Account link on the home page opens the protected account page or sign-in.
+At this stage, accounts do **not** sync progress or notes: those still belong
+to this browser, remain available to guests, and are not private from other
+people using the same browser. Account-specific storage and an opt-in import
+are planned for a later stage.
+
+For Vercel, add `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in Project Settings > Environment
+Variables for each applicable environment, and redeploy after changes.
+
 ## World organization
 
 Each `components/worlds/world-01` through `world-20` folder contains that
