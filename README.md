@@ -11,9 +11,9 @@ browser data is cleared. The Practice tab explains how to work locally until
 an in-app Java editor and compiler are available. Mark topics complete
 manually to earn XP and unlock each world's challenge.
 
-On the home page, **Unlock all worlds** opens every world for testing without
-changing XP or completion. **Reset progress** asks for confirmation, then resets
-XP and unlocked and completed content while keeping personal notes.
+After signing in, open **Account** from the home page to find **Reset progress**.
+It asks for confirmation, then resets XP and unlocked and completed content in
+this browser while keeping personal notes.
 
 ## Accounts
 

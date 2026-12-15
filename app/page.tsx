@@ -4,7 +4,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { worlds } from "@/data/curriculum";
-import { INITIAL_PROGRESS, loadProgress, saveProgress } from "@/lib/progress";
+import { INITIAL_PROGRESS, loadProgress } from "@/lib/progress";
 import { useClientReady } from "@/lib/useClientReady";
 import { zones, zoneForWorld } from "@/lib/zones";
 import IslandArt from "@/components/IslandArt";
@@ -19,30 +19,7 @@ export default function Home() {
 }
 
 function HomeContent({ ready }: { ready: boolean }) {
-  const [progress, setProgress] = useState(() => ready ? loadProgress() : INITIAL_PROGRESS);
-  const [progressMessage, setProgressMessage] = useState("");
-
-  function resetProgress() {
-    if (!window.confirm("Reset XP, completed lessons, challenges, and unlocked worlds? Your notes will be kept.")) return;
-    try {
-      saveProgress(INITIAL_PROGRESS);
-      setProgress(INITIAL_PROGRESS);
-      setProgressMessage("Progress reset. Your notes were kept.");
-    } catch {
-      setProgressMessage("Progress could not be reset. Check your browser storage settings.");
-    }
-  }
-
-  function unlockAllWorlds() {
-    try {
-      const next = { ...progress, unlockedWorlds: worlds.map((world) => world.id) };
-      saveProgress(next);
-      setProgress(next);
-      setProgressMessage("All worlds unlocked for testing. XP and completion are unchanged.");
-    } catch {
-      setProgressMessage("Worlds could not be unlocked. Check your browser storage settings.");
-    }
-  }
+  const [progress] = useState(() => ready ? loadProgress() : INITIAL_PROGRESS);
 
   const level = Math.floor(progress.xp / 200) + 1;
   const progressPercent = Math.min(100, (progress.xp % 200) / 2);
@@ -55,7 +32,6 @@ function HomeContent({ ready }: { ready: boolean }) {
   const lessonPercent = currentWorld.lessons.length
     ? (lessonsDone / currentWorld.lessons.length) * 100
     : 0;
-  const started = progress.xp > 0 || currentWorld.id > 1;
 
   return (
     <main className="home-page" data-zone={zone.index}>
@@ -72,7 +48,7 @@ function HomeContent({ ready }: { ready: boolean }) {
           <div className="stat-pill">
             🏝️ {progress.unlockedWorlds.length}/20 Worlds
           </div>
-          <Link href="/account" className={accountStyles.link}>Account</Link>
+          <Link href="/account" className={accountStyles.link}><span aria-hidden="true">👤</span> Account</Link>
         </div>
       </header>
 
@@ -89,19 +65,19 @@ function HomeContent({ ready }: { ready: boolean }) {
           <p>{zone.description}</p>
 
           <div className="hero-actions">
-            <Link href={`/map?world=${currentWorld.id}`} className="cta-button">
-              ⛵ {started ? `Continue to World ${currentWorld.id}` : "Start your voyage"}
+            <Link href="/map" className="cta-button">
+              ⛵ Go to map
             </Link>
             <span className="hero-meta">{zone.range} · {zone.weather}</span>
           </div>
         </div>
 
         <Link
-          href="/map"
+          href={`/map?world=${currentWorld.id}`}
           className="current-island glass"
           style={{ "--island-color": currentWorld.color } as React.CSSProperties}
         >
-          <p className="eyebrow">MAP</p>
+          <p className="eyebrow">CURRENT ISLAND</p>
           <IslandArt seed={currentWorld.id} color={currentWorld.color} state="open" />
           <strong>
             {currentWorld.emoji} World {currentWorld.id}: {currentWorld.title}
@@ -121,12 +97,7 @@ function HomeContent({ ready }: { ready: boolean }) {
             <p className="eyebrow">YOUR VOYAGE</p>
             <h2>The Great DSA Ocean</h2>
           </div>
-          <div className="progress-controls">
-            <button type="button" disabled={!ready} onClick={unlockAllWorlds}>Unlock all worlds</button>
-            <button type="button" disabled={!ready} onClick={resetProgress}>Reset progress</button>
-          </div>
         </div>
-        {progressMessage && <p className="progress-message" role="status">{progressMessage}</p>}
 
         <ol className="zone-track">
           {zones.map((item) => {

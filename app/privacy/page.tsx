@@ -25,7 +25,7 @@ export default function PrivacyPage() {
 
         <h2>Where learning data is stored</h2>
         <p>Currently, your XP, completed topics, unlocked worlds and completed challenges are stored in your browser&apos;s local storage on your device. Personal notes are also stored in that browser, by topic. This applies even when you sign in: the app does not currently sync that progress or those notes to your account or across devices.</p>
-        <p>People who can use the same browser may be able to see or change this local data. Clearing browser site data can remove it. The homepage&apos;s reset-progress action resets local progress but does not delete notes.</p>
+        <p>People who can use the same browser may be able to see or change this local data. Clearing browser site data can remove it. The account page&apos;s reset-progress action resets local progress but does not delete notes.</p>
         <p>The Supabase database schema includes tables for account progress, notes and problem status, and creates an initial progress record with a new account. The current learning interface does not save your learning progress, notes or problem-solving status to those tables, and it does not track solved coding questions.</p>
 
         <h2>Sessions and service providers</h2>

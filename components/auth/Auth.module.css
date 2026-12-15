@@ -65,5 +65,6 @@
 .details div { overflow-wrap: anywhere; }
 .details dt { color: #b6d2d0; font-size: 12px; }
 .details dd { margin: 4px 0 0; font-weight: 700; }
+.resetProgress { display: grid; gap: 10px; margin: 24px 0 12px; }
 .card :is(a, button, input):focus-visible { outline: 3px solid #9fe8d4; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .primary, .google { transition: none; } }

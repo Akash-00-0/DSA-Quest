@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAuthSessionMissingError } from "@supabase/supabase-js";
 import SignOutButton from "@/components/auth/SignOutButton";
+import ResetProgressButton from "@/components/auth/ResetProgressButton";
 import styles from "@/components/auth/Auth.module.css";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
@@ -45,6 +46,7 @@ export default async function AccountPage() {
             <div><dt>Email</dt><dd>{profile.email || "Not provided"}</dd></div>
           </dl>
         )}
+        <ResetProgressButton />
         <SignOutButton />
         <p className={styles.footer}><Link href="/">Return to the adventure</Link></p>
       </section>
