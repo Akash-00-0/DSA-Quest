@@ -2,10 +2,11 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAuthSessionMissingError } from "@supabase/supabase-js";
 import SignOutButton from "@/components/auth/SignOutButton";
-import ResetProgressButton from "@/components/auth/ResetProgressButton";
+import AccountProgress from "@/components/auth/AccountProgress";
 import styles from "@/components/auth/Auth.module.css";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
+import { firstName } from "@/lib/supabase/profile";
 
 export default async function AccountPage() {
   if (!getSupabaseConfig()) redirect("/login?error=configuration");
@@ -36,8 +37,7 @@ export default async function AccountPage() {
       <section className={styles.card}>
         <Link href="/" className={styles.brand}>🧭 DSA <strong>QUEST</strong></Link>
         <p className={styles.eyebrow}>YOUR ACCOUNT</p>
-        <h1>Welcome, explorer</h1>
-        <p className={styles.description}>Your account is connected to DSA Quest.</p>
+        <h1>Welcome, {firstName(profile?.full_name) ?? firstName(user.user_metadata.full_name) ?? firstName(user.user_metadata.name) ?? "explorer"}</h1>
         {error || !profile ? (
           <p className={styles.error} role="alert">Your profile could not be loaded. Check that the database migration has been applied.</p>
         ) : (
@@ -46,7 +46,7 @@ export default async function AccountPage() {
             <div><dt>Email</dt><dd>{profile.email || "Not provided"}</dd></div>
           </dl>
         )}
-        <ResetProgressButton />
+        <AccountProgress />
         <SignOutButton />
         <p className={styles.footer}><Link href="/">Return to the adventure</Link></p>
       </section>

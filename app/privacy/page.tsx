@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         <p>Supabase Auth assigns an account ID. The application&apos;s database setup creates a profile linked to that ID, with your name, email address and account timestamps. Your name and email are used to identify and display your account.</p>
 
         <h2>Google sign-in and Google user data</h2>
-        <p>If you choose Continue with Google, you sign in with Google through Supabase Auth. Google provides account identity information to Supabase, including an account identifier and, where available, your name, email address and profile picture URL. Supabase uses this information to authenticate you; the DSA Quest profile stores the name, email and picture URL when provided. The current account page displays your name and email.</p>
+        <p>If you choose Continue with Google, you sign in with Google through Supabase Auth. Google provides account identity information to Supabase, including an account identifier and, where available, your name, email address and profile picture URL. Supabase uses this information to authenticate you; the DSA Quest profile stores the name, email and picture URL when provided. The account page displays your name and email, and the home page displays your first name and profile picture when available. Your browser loads the picture from its provider.</p>
         <p>DSA Quest uses this information to identify your account, establish your session and create or display your profile. It does not use Google user data for advertising or unrelated purposes. The application does not request access to your Gmail, Google Drive or other Google services.</p>
 
         <h2>Where learning data is stored</h2>

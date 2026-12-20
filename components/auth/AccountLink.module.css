@@ -1,4 +1,8 @@
 .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 180px;
   padding: 7px 13px;
   border: 1px solid #b7deeb70;
   border-radius: 30px;
@@ -8,5 +12,7 @@
   text-decoration: none;
   white-space: nowrap;
 }
+.avatar { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.name { overflow: hidden; text-overflow: ellipsis; }
 .link:hover { background: #ffffff20; }
 .link:focus-visible { outline: 3px solid #9fe8d4; outline-offset: 3px; }

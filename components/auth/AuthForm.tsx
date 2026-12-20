@@ -100,7 +100,7 @@ export default function AuthForm({ mode, initialError = "" }: { mode: Mode; init
     try {
       const { error: authError } = await createClient().auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: new URL("/auth/callback", window.location.origin).toString() },
+        options: { redirectTo: new URL("/auth/callback?next=home", window.location.origin).toString() },
       });
       if (authError) throw authError;
     } catch (authError) {

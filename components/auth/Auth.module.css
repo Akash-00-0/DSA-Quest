@@ -65,6 +65,23 @@
 .details div { overflow-wrap: anywhere; }
 .details dt { color: #b6d2d0; font-size: 12px; }
 .details dd { margin: 4px 0 0; font-weight: 700; }
-.resetProgress { display: grid; gap: 10px; margin: 24px 0 12px; }
+.accountProgress { display: grid; gap: 8px; margin: 24px 0 12px; }
+.accountProgress h2 { margin: 0 0 4px; font-size: 18px; }
+.accountProgress p { margin: 0; color: #c4dcd9; font-size: 13px; line-height: 1.5; }
+.accountProgress progress { width: 100%; height: 10px; accent-color: #9fe8d4; }
+.accountProgress .progressNote { color: #b6d2d0; font-size: 12px; }
+.accountAction {
+  display: block;
+  margin-top: 12px;
+  padding: 11px 16px;
+  border: 1px solid #b7deeb80;
+  border-radius: 10px;
+  color: #edf9f7;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.accountAction:hover { background: #ffffff20; }
+.resetProgress { display: grid; gap: 10px; margin-top: 4px; }
 .card :is(a, button, input):focus-visible { outline: 3px solid #9fe8d4; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .primary, .google { transition: none; } }

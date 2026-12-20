@@ -27,10 +27,14 @@ development server after changing environment variables.
 
 Enable email authentication and Google in Supabase. Under Authentication > URL
 Configuration, allow `http://localhost:3000/auth/callback` and
+`http://localhost:3000/auth/callback?next=home` and
 `http://localhost:3000/auth/callback?next=/reset-password` for local use.
 Add the corresponding HTTPS URLs for deployed environments and set the Site
 URL to the production origin. Configure Google with the Supabase provider
 callback URL (not the app's callback) as its OAuth redirect URI.
+Google sign-in returns to the home page after the callback completes. If Vercel
+prompts for its own login, check Deployment Protection and use the public
+production domain rather than a protected preview deployment.
 
 Email confirmations and password recovery use a PKCE link: request and open
 the link in the same browser and device. Supabase's default email service is
@@ -40,6 +44,9 @@ to confirm before signing in. Supabase may deliberately conceal whether an
 email is already registered.
 
 The Account link on the home page opens the protected account page or sign-in.
+When signed in, it shows your first name and profile picture if available. The
+account page shows this browser's progress and links to the email-based password
+reset flow; it does not change your Google account password.
 At this stage, accounts do **not** sync progress or notes: those still belong
 to this browser, remain available to guests, and are not private from other
 people using the same browser. Account-specific storage and an opt-in import

@@ -6,7 +6,8 @@ export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const config = getSupabaseConfig();
   const code = url.searchParams.get("code");
-  const destination = url.searchParams.get("next") === "/reset-password" ? "/reset-password" : "/account";
+  const next = url.searchParams.get("next");
+  const destination = next === "/reset-password" ? "/reset-password" : next === "home" ? "/" : "/account";
   const failure = new URL("/login", url.origin);
   failure.searchParams.set("error", config ? "callback" : "configuration");
 
